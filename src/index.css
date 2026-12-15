@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-background: #f6f5fb;
+  --color-surface: #ffffff;
+  --color-text: #1c1b2e;
+  --color-muted: #54536b;
+  --color-accent: #4338ca;
+  --color-accent-strong: #3730a3;
+  --color-accent-soft: #e0e7ff;
+  --color-danger: #b42318;
+  --color-danger-soft: #fdecea;
+  --color-line: #dcdaf0;
+  --color-field: #6b6a8a;
+
+  --radius-card: 1rem;
+  --radius-control: 0.625rem;
+  --radius-pill: 9999px;
+
+  --shadow-card: 0 1px 2px rgb(28 27 46 / 0.06), 0 1px 3px rgb(28 27 46 / 0.04);
+  --shadow-header: 0 1px 0 var(--color-line), 0 2px 8px rgb(28 27 46 / 0.06);
+  --shadow-menu: 0 -2px 8px rgb(28 27 46 / 0.08);
+
+  --size-page: 72rem;
+  --size-reading: 40rem;
+
+  --space-gutter: 1rem;
+  --space-gutter-wide: 1.5rem;
+  --space-section: 1.5rem;
+
+  --font-serif: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+}
+
+body {
+  margin: 0;
+  color: var(--color-text);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+}
