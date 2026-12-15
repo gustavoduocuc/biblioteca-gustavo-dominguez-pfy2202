@@ -40,4 +40,22 @@ describe('The Cross navigation journey', () => {
     cy.findAllByRole('heading', { level: 3 }).should('have.length', 2);
   });
 
+  it('keeps the genre when returning from a borrower file', () => {
+    cy.visit('/libros');
+
+    cy.findByLabelText('Género').select('Ficción');
+    cy.findByText('Mostrando 10 de 12').should('be.visible');
+    cy.findByRole('heading', { level: 3, name: 'Tierra de nadie' }).click();
+
+    cy.findByRole('link', { name: 'Camila Rojas' }).click();
+    cy.location('pathname').should('eq', '/usuarios/u1');
+
+    cy.go('back');
+    cy.location('pathname').should('eq', '/libros/9788412345759');
+    cy.go('back');
+
+    cy.location('pathname').should('eq', '/libros');
+    cy.location('search').should('eq', '?genero=ficcion');
+    cy.findByText('Mostrando 10 de 12').should('be.visible');
+  });
 });
