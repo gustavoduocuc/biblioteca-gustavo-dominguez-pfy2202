@@ -55,4 +55,12 @@ describe('The Users and loans journey', () => {
     cy.findByText(/Devuelto el/).should('be.visible');
   });
 
+  it('shows both empty states for a user without loans', () => {
+    cy.visit('/usuarios/u8');
+
+    cy.findByRole('heading', { level: 1, name: 'Ignacio Fuentes' }).should('be.visible');
+    cy.findByText('No tiene préstamos activos.').should('be.visible');
+    cy.findByText('Aún no hay préstamos devueltos.').should('be.visible');
+    cy.findAllByRole('button').should('have.length', 0);
+  });
 });
