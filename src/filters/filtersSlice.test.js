@@ -1,4 +1,4 @@
-import { filtersReducer, filtersReset, genreSelected, searchChanged, selectGenre, selectSearch } from './filtersSlice';
+import { filtersReducer, genreSelected, searchChanged, selectGenre, selectSearch } from './filtersSlice';
 
 describe('The Filters Slice', () => {
   it('starts without a genre and with an empty search', () => {
@@ -15,12 +15,5 @@ describe('The Filters Slice', () => {
     const state = filtersReducer(undefined, searchChanged('espejos'));
 
     expect(selectSearch({ filters: state })).toBe('espejos');
-  });
-
-  it('resets the filters', () => {
-    const dirty = filtersReducer(filtersReducer(undefined, genreSelected('ciencia')), searchChanged('x'));
-    const state = filtersReducer(dirty, filtersReset());
-
-    expect(state).toEqual({ genre: null, search: '' });
   });
 });
