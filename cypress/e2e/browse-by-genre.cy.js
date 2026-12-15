@@ -22,4 +22,16 @@ describe('The Browse by genre journey', () => {
     cy.findByRole('heading', { level: 3, name: 'La ciudad dormida' }).should('not.exist');
   });
 
+  it('shows borrowed and available copies per book', () => {
+    cy.visit('/libros?genero=ficcion');
+
+    cy.findByRole('heading', { level: 3, name: 'Tierra de nadie' })
+      .closest('article')
+      .within(() => {
+        cy.findByText('Clara Vidal').should('be.visible');
+        cy.findByText('ISBN 9788412345759').should('be.visible');
+        cy.findByText('Prestadas 5 · Disponibles 0').should('be.visible');
+      });
+  });
+
 });
