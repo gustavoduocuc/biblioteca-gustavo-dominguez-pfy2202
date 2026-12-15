@@ -62,4 +62,11 @@ describe('The Errors and empty states journey', () => {
     cy.findByText('Camila Rojas').should('not.exist');
   });
 
+  it('keeps the catalog usable when the genre list fails', () => {
+    cy.simulateBackendFailure('genres');
+    cy.visit('/libros');
+
+    cy.findAllByRole('heading', { level: 3 }).should('have.length.at.least', 1);
+    cy.findByLabelText('Género').should('contain', 'Todos los géneros');
+  });
 });
