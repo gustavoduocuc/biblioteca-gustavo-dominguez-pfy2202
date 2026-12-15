@@ -16,12 +16,15 @@ export function SelectField(props) {
           onChange={props.onChange}
         >
           {props.options.map(function renderOption(option) {
+            const value = typeof option === 'string' ? option : option.value;
+            const label = typeof option === 'string' ? option : option.label;
             return (
-              <option key={option} value={option}>
-                {option}
+              <option key={value} value={value}>
+                {label}
               </option>
             );
           })}
+
         </select>
       </label>
       {props.error && (
