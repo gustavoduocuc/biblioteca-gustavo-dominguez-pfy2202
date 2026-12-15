@@ -34,4 +34,18 @@ describe('The Browse by genre journey', () => {
       });
   });
 
+  it('lists who has each copy and links to their file', () => {
+    cy.visit('/libros?genero=ficcion');
+
+    cy.findByRole('heading', { level: 3, name: 'Tierra de nadie' })
+      .closest('article')
+      .within(() => {
+        cy.findByRole('link', { name: 'Camila Rojas' }).should('have.attr', 'href', '/usuarios/u1');
+        cy.findByRole('link', { name: 'Javier Muñoz' }).should('have.attr', 'href', '/usuarios/u2');
+        cy.findByRole('link', { name: 'Valentina Díaz' }).should('have.attr', 'href', '/usuarios/u3');
+        cy.findByRole('link', { name: 'Sebastián Pérez' }).should('have.attr', 'href', '/usuarios/u4');
+        cy.findByRole('link', { name: 'Florencia Silva' }).should('have.attr', 'href', '/usuarios/u5');
+      });
+  });
+
 });
