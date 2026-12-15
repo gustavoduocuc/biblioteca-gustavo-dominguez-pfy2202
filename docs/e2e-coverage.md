@@ -11,7 +11,7 @@ npm run test:e2e && npm run coverage:e2e
 Si el puerto 3000 está ocupado:
 
 ```bash
-PORT=3001 npx start-server-and-test \
+npx start-server-and-test \
   'cross-env PORT=3001 npm run start:e2e' \
   http://localhost:3001 \
   'cypress run --config baseUrl=http://localhost:3001'
@@ -25,22 +25,24 @@ El informe navegable queda en `coverage-e2e/lcov-report/index.html`.
 | Campo | Valor |
 |---|---|
 | Fecha | 2026-12-15 |
-| Rama | `test/e2e-cypress` |
+| Rama | `docs/entrega` |
 | Node | 24.14.0 |
 | Cypress | 16.5.1 (Electron headless) |
-| Specs | 8 (41 pruebas) |
+| Specs | 9 (60 pruebas) |
 | Resultado | Todo en verde |
 
 ## Cobertura de código E2E
 
 | Métrica | Cobertura | Cubierto / Total |
 |---|---:|---:|
-| Sentencias | 84,32 % | 398 / 472 |
-| Ramas | 69,79 % | 201 / 288 |
-| Funciones | 91,71 % | 144 / 157 |
-| Líneas | 84,32 % | 398 / 472 |
+| Sentencias | 94,18 % | 389 / 413 |
+| Ramas | 81,2 % | 203 / 250 |
+| Funciones | 99,3 % | 142 / 143 |
+| Líneas | 94,18 % | 389 / 413 |
 
-Meta de esta etapa: **≥ 60 % de líneas**. El comando `coverage:e2e` exige al menos **50 %** y en esta corrida terminó en verde.
+El comando `coverage:e2e` exige al menos **50 % de líneas** y en esta corrida terminó en verde.
+
+![Informe de cobertura E2E](images/e2e-coverage-report.png)
 
 ### Lectura del informe
 
@@ -70,7 +72,8 @@ Cada requisito funcional tiene al menos un recorrido que lo comprueba.
 | Género conservado al volver y al recargar | `cross-navigation.cy.js` | — |
 | Estados vacíos y de error | `errors-and-empty.cy.js` | `book-detail.cy.js`, `users.cy.js` |
 | Página no encontrada, atrás/adelante y URL directa | `navigation.cy.js` | `home.cy.js` |
-| Menú Inicio, Libros y Usuarios | `navigation.cy.js` | `home.cy.js` |
+| Menú Inicio, Libros y Usuarios, con la sección marcada también en los detalles | `navigation.cy.js` | `home.cy.js` |
+| Sitio responsivo en 320, 768 y 1280 px | `responsive.cy.js` | — |
 
 ## Specs
 
@@ -83,7 +86,8 @@ Cada requisito funcional tiene al menos un recorrido que lo comprueba.
 | `users.cy.js` | Lista, búsqueda, detalle y reintento ante fallo de la lista |
 | `cross-navigation.cy.js` | Libro ↔ prestatario; género al volver y al recargar |
 | `errors-and-empty.cy.js` | Género vacío y fallas del mock con reintento |
-| `navigation.cy.js` | 404 bajo una sección, atrás/adelante y URL directa |
+| `navigation.cy.js` | 404 bajo una sección, atrás/adelante, URL directa y sección marcada en los detalles |
+| `responsive.cy.js` | Sin scroll horizontal en cinco pantallas y tres anchos; menú al pie y préstamos en tarjetas en móvil |
 
 ## Verificación negativa
 
@@ -96,6 +100,7 @@ Antes de confiar en una spec nueva se rompe la app a propósito (cambio temporal
 | Quitar la lista de prestatarios de la tarjeta | `browse-by-genre.cy.js` (`lists who has each copy…`) | Falló: no encontró el enlace "Camila Rojas". Tras restaurar, verde. |
 | Dejar de escribir `genero` en la URL | `cross-navigation.cy.js` | Falló al conservar el filtro al volver. Tras restaurar, verde. |
 | Quitar la ruta comodín de no encontrado | `navigation.cy.js` (`shows the not found page…`) | Falló: no encontró "Página no encontrada". Tras restaurar, verde. |
+| `min-w-[400px]` en `PageContainer` y quitar `md:table` de la tabla de préstamos | `responsive.cy.js` | Fallaron las cinco pantallas en 320 px y la prueba de la tabla. Tras restaurar, verde. |
 
 Las mutaciones de la tabla no se versionaron: solo se usaron para comprobar que la spec falla.
 
