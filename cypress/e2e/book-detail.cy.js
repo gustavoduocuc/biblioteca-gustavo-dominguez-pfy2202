@@ -50,4 +50,10 @@ describe('The Book detail journey', () => {
     cy.location('pathname').should('eq', '/libros');
   });
 
+  it('offers no way to create, edit or delete', () => {
+    cy.visit('/libros/9788412345759');
+
+    cy.findByRole('heading', { level: 1, name: 'Tierra de nadie' }).should('be.visible');
+    cy.findAllByRole('button').should('have.length', 0);
+  });
 });
