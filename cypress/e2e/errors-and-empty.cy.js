@@ -17,9 +17,7 @@ describe('The Errors and empty states journey', () => {
     cy.visit('/libros');
 
     cy.findByRole('alert').should('be.visible');
-    cy.window().then((win) => {
-      win.localStorage.removeItem('mockFail');
-    });
+    cy.recoverBackend();
     cy.findByRole('button', { name: 'Reintentar' }).click();
 
     cy.findAllByRole('heading', { level: 3 }).should('have.length.at.least', 1);
@@ -30,9 +28,7 @@ describe('The Errors and empty states journey', () => {
     cy.visit('/libros/9788412345759');
 
     cy.findByRole('alert').should('be.visible');
-    cy.window().then((win) => {
-      win.localStorage.removeItem('mockFail');
-    });
+    cy.recoverBackend();
     cy.findByRole('button', { name: 'Reintentar' }).click();
 
     cy.findByRole('heading', { level: 1, name: 'Tierra de nadie' }).should('be.visible');
@@ -43,9 +39,7 @@ describe('The Errors and empty states journey', () => {
     cy.visit('/usuarios/u1');
 
     cy.findByRole('alert').should('be.visible');
-    cy.window().then((win) => {
-      win.localStorage.removeItem('mockFail');
-    });
+    cy.recoverBackend();
     cy.findByRole('button', { name: 'Reintentar' }).click();
 
     cy.findByRole('heading', { level: 1, name: 'Camila Rojas' }).should('be.visible');
