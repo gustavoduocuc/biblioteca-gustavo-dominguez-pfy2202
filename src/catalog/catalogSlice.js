@@ -33,7 +33,12 @@ export const fetchBooksSummary = createAsyncThunk(
   'catalog/fetchBooksSummary',
   async function loadBooks(arg, thunkApi) {
     try {
-      return await getBooks({ genre: arg?.genre ?? undefined, signal: thunkApi.signal });
+      return await getBooks({
+        genre: arg?.genre ?? undefined,
+        limit: arg?.limit,
+        signal: thunkApi.signal,
+      });
+
     } catch (error) {
       if (isAbortError(error) || thunkApi.signal.aborted) {
         return thunkApi.rejectWithValue({ aborted: true });
