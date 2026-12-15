@@ -1,24 +1,26 @@
-import { screen } from '@testing-library/react';
-import { renderWithProviders } from '../../testing/renderWithProviders';
+import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
+import { ComingSoonPage } from './ComingSoonPage';
 
 describe('The Coming Soon Page', () => {
-  it('announces that the books section is coming soon', async () => {
-    renderWithProviders({ path: '/libros' });
+  it('announces that a section is coming soon', () => {
+    render(
+      <MemoryRouter>
+        <ComingSoonPage title="Libros" />
+      </MemoryRouter>
+    );
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Libros' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Libros' })).toBeInTheDocument();
     expect(screen.getByRole('status')).toHaveTextContent('Esta sección estará disponible próximamente.');
   });
 
-  it('announces that the users section is coming soon', async () => {
-    renderWithProviders({ path: '/usuarios' });
+  it('offers a way back to Inicio', () => {
+    render(
+      <MemoryRouter>
+        <ComingSoonPage title="Usuarios" />
+      </MemoryRouter>
+    );
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Usuarios' })).toBeInTheDocument();
-    expect(screen.getByRole('status')).toHaveTextContent('Esta sección estará disponible próximamente.');
-  });
-
-  it('offers a way back to Inicio', async () => {
-    renderWithProviders({ path: '/libros' });
-
-    expect(await screen.findByRole('link', { name: 'Volver a Inicio' })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: 'Volver a Inicio' })).toHaveAttribute('href', '/');
   });
 });

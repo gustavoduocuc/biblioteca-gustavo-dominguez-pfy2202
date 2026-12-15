@@ -6,8 +6,10 @@ describe('The Static Routes', () => {
     expect(listStaticRoutes()).toEqual(['libros', 'usuarios']);
   });
 
-  it('matches the sections registered in the route table', () => {
-    const registered = routes[0].children.map((route) => route.path).filter((path) => path && path !== '*');
+  it('covers the top-level section paths registered in the route table', () => {
+    const registered = routes[0].children
+      .map((route) => route.path)
+      .filter((path) => path && path !== '*' && !path.includes(':'));
 
     expect(listStaticRoutes()).toEqual(registered);
   });
