@@ -18,5 +18,8 @@ describe('The Genre Select', () => {
 
     await userEvent.selectOptions(select, 'ficcion');
     expect(store.getState().filters.genre).toBe('ficcion');
+
+    await userEvent.selectOptions(select, '');
+    expect(store.getState().filters.genre).toBeNull();
   });
 });

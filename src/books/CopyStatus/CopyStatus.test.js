@@ -23,4 +23,11 @@ describe('The Copy Status', () => {
     expect(screen.getByText(/Prestadas 0/)).toBeInTheDocument();
     expect(screen.getByText(/Disponibles 4/)).toBeInTheDocument();
   });
+
+  it('treats zero total copies as an empty bar', () => {
+    render(<CopyStatus copies={{ total: 0, borrowed: 0, available: 0 }} />);
+
+    expect(screen.getByRole('img', { name: /copias/i })).toBeInTheDocument();
+    expect(screen.getByText(/Prestadas 0/)).toBeInTheDocument();
+  });
 });

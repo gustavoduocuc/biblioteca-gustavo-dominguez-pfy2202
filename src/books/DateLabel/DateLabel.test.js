@@ -15,4 +15,10 @@ describe('The Date Label', () => {
 
     expect(container).toBeEmptyDOMElement();
   });
+
+  it('falls back to the raw value when the date is invalid', () => {
+    render(<DateLabel value="not-a-date" />);
+
+    expect(screen.getByText('not-a-date')).toBeInTheDocument();
+  });
 });
