@@ -13,4 +13,19 @@ describe('The Cross navigation journey', () => {
     cy.findByRole('heading', { level: 1, name: 'Tierra de nadie' }).should('be.visible');
   });
 
+  it('keeps the genre when going back from a book', () => {
+    cy.visit('/libros');
+
+    cy.findByLabelText('Género').select('Ciencia');
+    cy.findByRole('heading', { level: 3, name: 'Código de la vida' }).click();
+
+    cy.location('pathname').should('eq', '/libros/9788420000039');
+    cy.go('back');
+
+    cy.location('pathname').should('eq', '/libros');
+    cy.location('search').should('eq', '?genero=ciencia');
+    cy.findByLabelText('Género').should('have.value', 'ciencia');
+    cy.findAllByRole('heading', { level: 3 }).should('have.length', 3);
+  });
+
 });
