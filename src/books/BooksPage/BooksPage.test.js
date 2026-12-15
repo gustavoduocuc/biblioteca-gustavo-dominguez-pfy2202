@@ -1,23 +1,24 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { restFailsWith, neverResponds } from '../../mocks/scenarios';
+import { graphqlFailsWith, neverResponds } from '../../mocks/scenarios';
 import { server } from '../../mocks/server';
 import { renderWithProviders } from '../../testing/renderWithProviders';
 
 describe('The Books Page', () => {
   it('shows a loading message while books are pending', async () => {
-    server.use(neverResponds('/api/books'));
+    server.use(neverResponds('BooksByGenre'));
     renderWithProviders({ path: '/libros' });
 
     expect(await screen.findByRole('status')).toHaveTextContent(/Cargando libros/i);
   });
 
-  it('shows books with copy counts', async () => {
+  it('shows books with copy counts and the shown total', async () => {
     renderWithProviders({ path: '/libros?genero=ciencia' });
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Libros' })).toBeInTheDocument();
-    expect(await screen.findByText(/Mostrando/)).toBeInTheDocument();
+    expect(await screen.findByText(/Mostrando 3 de 3/)).toBeInTheDocument();
     expect(screen.getByLabelText('Género')).toBeInTheDocument();
+    expect(screen.getAllByRole('img', { name: /copias/i }).length).toBeGreaterThan(0);
   });
 
   it('shows an empty state for a genre without books', async () => {
@@ -27,7 +28,7 @@ describe('The Books Page', () => {
   });
 
   it('shows an error and retries', async () => {
-    server.use(restFailsWith('/api/books', 500, 'No se pudieron cargar los libros.'));
+    server.use(graphqlFailsWith('BooksByGenre', 'No se pudieron cargar los libros.'));
     renderWithProviders({ path: '/libros' });
 
     expect(await screen.findByRole('alert')).toHaveTextContent('No se pudieron cargar los libros.');

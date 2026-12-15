@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
-import { fetchBooksSummary, fetchGenres, selectBooksView } from '../../catalog/catalogSlice';
+import { fetchGenres } from '../../catalog/catalogSlice';
 import { selectGenre } from '../../filters/filtersSlice';
 import { useGenreSearchParam } from '../../filters/useGenreSearchParam';
+import { useBooksByGenre } from '../../graphql/booksByGenre';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { PageTitle } from '../../ui/PageTitle/PageTitle';
 import { StatusMessage } from '../../ui/StatusMessage/StatusMessage';
@@ -11,7 +12,7 @@ import { GenreSelect } from '../GenreSelect/GenreSelect';
 export function BooksPage() {
   const dispatch = useAppDispatch();
   const genre = useAppSelector(selectGenre);
-  const view = useAppSelector(selectBooksView);
+  const remote = useBooksByGenre(genre);
   useGenreSearchParam();
 
   useEffect(
@@ -24,18 +25,8 @@ export function BooksPage() {
     [dispatch]
   );
 
-  useEffect(
-    function loadBooks() {
-      const promise = dispatch(fetchBooksSummary({ genre }));
-      return function cancel() {
-        promise.abort();
-      };
-    },
-    [dispatch, genre]
-  );
-
   function handleRetry() {
-    dispatch(fetchBooksSummary({ genre }));
+    remote.refetch();
   }
 
   return (
@@ -45,10 +36,10 @@ export function BooksPage() {
         <p className="text-base text-muted">Filtra el catálogo por género. Se muestran hasta 10 títulos.</p>
         <GenreSelect />
       </div>
-      {view.kind === 'loading' && <StatusMessage kind="loading" message="Cargando libros…" />}
-      {view.kind === 'error' && (
+      {remote.isLoading && <StatusMessage kind="loading" message="Cargando libros…" />}
+      {!remote.isLoading && remote.errorMessage && (
         <div className="flex flex-col gap-3">
-          <StatusMessage kind="error" message={view.error} />
+          <StatusMessage kind="error" message={remote.errorMessage} />
           <button
             type="button"
             className="inline-flex min-h-11 w-fit items-center rounded-control bg-accent px-4 font-semibold text-white"
@@ -58,10 +49,12 @@ export function BooksPage() {
           </button>
         </div>
       )}
-      {view.kind === 'empty' && (
+      {!remote.isLoading && !remote.errorMessage && remote.books.length === 0 && (
         <StatusMessage kind="empty" message="No hay libros en este género." />
       )}
-      {view.kind === 'data' && <BookList items={view.items} total={view.total} />}
+      {!remote.isLoading && !remote.errorMessage && remote.books.length > 0 && (
+        <BookList items={remote.books} total={remote.total} />
+      )}
     </section>
   );
 }
