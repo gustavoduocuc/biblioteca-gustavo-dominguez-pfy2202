@@ -24,4 +24,13 @@ describe('The Book detail journey', () => {
     cy.findAllByText(/Vence el/).should('have.length', 5);
   });
 
+  it('lists returned loans in the history', () => {
+    cy.visit('/libros/9788412345674');
+
+    cy.findByRole('heading', { name: 'Historial' }).should('be.visible');
+    cy.findByRole('link', { name: 'Camila Rojas' }).should('be.visible');
+    cy.findByText(/Prestado el/).should('be.visible');
+    cy.findByText(/Devuelto el/).should('be.visible');
+  });
+
 });
