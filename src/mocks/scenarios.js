@@ -36,6 +36,20 @@ export function graphqlRespondsEmptyBooks(operation = 'BooksByGenre') {
   );
 }
 
+export function graphqlRespondsEmptyUserLoans(operation = 'UserLoans', user = { id: 'u-empty', name: 'Sin préstamos' }) {
+  return graphql.query(operation, () =>
+    HttpResponse.json({
+      data: {
+        user: {
+          id: user.id,
+          name: user.name,
+          loans: [],
+        },
+      },
+    })
+  );
+}
+
 // Nunca responde: sirve para ver el estado de carga o la cancelación.
 export function neverResponds(pathOrOperation) {
   return handlerFor(pathOrOperation, () => delay('infinite'));
