@@ -128,3 +128,44 @@ describe('The BookDetail Handler', () => {
     ]);
   });
 });
+
+describe('The Catalog GraphQL Simulated Failures', () => {
+  const originalEnv = process.env.NODE_ENV;
+
+  afterEach(() => {
+    process.env.NODE_ENV = originalEnv;
+    localStorage.clear();
+  });
+
+  it('fails BooksByGenre when mockFail asks for it outside production', async () => {
+    process.env.NODE_ENV = 'development';
+    localStorage.setItem('mockFail', 'booksByGenre');
+
+    const body = await queryGraphql('BooksByGenre', booksByGenreQuery, { genre: 'ciencia' });
+
+    expect(body.errors).toEqual([
+      expect.objectContaining({ message: 'Error simulado del servidor.' }),
+    ]);
+  });
+
+  it('fails BookDetail when mockFail asks for it outside production', async () => {
+    process.env.NODE_ENV = 'development';
+    localStorage.setItem('mockFail', 'bookDetail');
+
+    const body = await queryGraphql('BookDetail', bookDetailQuery, { isbn: '9788412345674' });
+
+    expect(body.errors).toEqual([
+      expect.objectContaining({ message: 'Error simulado del servidor.' }),
+    ]);
+  });
+
+  it('ignores mockFail for catalog graphql in production', async () => {
+    process.env.NODE_ENV = 'production';
+    localStorage.setItem('mockFail', 'booksByGenre');
+
+    const body = await queryGraphql('BooksByGenre', booksByGenreQuery, { genre: 'ciencia' });
+
+    expect(body.errors).toBeUndefined();
+    expect(body.data.booksByGenre.total).toBe(3);
+  });
+});
