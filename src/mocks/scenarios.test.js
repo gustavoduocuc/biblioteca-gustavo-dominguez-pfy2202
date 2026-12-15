@@ -1,6 +1,7 @@
 import { graphql, http, HttpResponse } from 'msw';
 import {
   graphqlFailsWith,
+  graphqlRespondsEmptyBooks,
   neverResponds,
   respondsSlowly,
   restFailsWith,
@@ -88,6 +89,27 @@ describe('The GraphQL Scenarios', () => {
     const body = await queryGraphql('GetItems');
 
     expect(body.errors).toEqual([{ message: 'Fallo de prueba' }]);
+  });
+
+  it('fails catalog operations with an error scenario', async () => {
+    server.use(
+      graphqlFailsWith('BooksByGenre', 'Fallo de catálogo'),
+      graphqlFailsWith('BookDetail', 'Fallo de detalle')
+    );
+
+    const booksBody = await queryGraphql('BooksByGenre');
+    const detailBody = await queryGraphql('BookDetail');
+
+    expect(booksBody.errors).toEqual([{ message: 'Fallo de catálogo' }]);
+    expect(detailBody.errors).toEqual([{ message: 'Fallo de detalle' }]);
+  });
+
+  it('answers BooksByGenre with an empty books scenario', async () => {
+    server.use(graphqlRespondsEmptyBooks());
+
+    const body = await queryGraphql('BooksByGenre');
+
+    expect(body.data.booksByGenre).toEqual({ genre: null, total: 0, books: [] });
   });
 });
 

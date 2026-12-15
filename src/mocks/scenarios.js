@@ -26,6 +26,16 @@ export function graphqlFailsWith(operation, message) {
   return graphql.query(operation, () => HttpResponse.json({ errors: [{ message }] }));
 }
 
+export function graphqlRespondsEmptyBooks(operation = 'BooksByGenre') {
+  return graphql.query(operation, () =>
+    HttpResponse.json({
+      data: {
+        booksByGenre: { genre: null, total: 0, books: [] },
+      },
+    })
+  );
+}
+
 // Nunca responde: sirve para ver el estado de carga o la cancelación.
 export function neverResponds(pathOrOperation) {
   return handlerFor(pathOrOperation, () => delay('infinite'));
