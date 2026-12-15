@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { renderWithProviders } from '../../testing/renderWithProviders';
 
 describe('The Home Page', () => {
@@ -15,12 +15,13 @@ describe('The Home Page', () => {
     expect(screen.getByText(/explora el catálogo por género/i)).toBeInTheDocument();
   });
 
-  it('describes the sections that are coming soon', async () => {
+  it('links to Libros and Usuarios', async () => {
     renderWithProviders({ path: '/' });
 
-    const sections = await screen.findByRole('list', { name: 'Secciones próximas' });
+    const sections = await screen.findByRole('list', { name: 'Secciones' });
 
-    expect(sections).toHaveTextContent('Libros');
-    expect(sections).toHaveTextContent('Usuarios');
+    expect(within(sections).getByRole('link', { name: /^Libros/ })).toHaveAttribute('href', '/libros');
+    expect(within(sections).getByRole('link', { name: /^Usuarios/ })).toHaveAttribute('href', '/usuarios');
+
   });
 });

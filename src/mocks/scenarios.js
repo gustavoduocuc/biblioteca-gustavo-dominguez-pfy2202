@@ -18,6 +18,10 @@ export function restRespondsEmpty(path) {
   return http.get(path, () => HttpResponse.json([]));
 }
 
+export function restRespondsEmptyBooks(path = '/api/books') {
+  return http.get(path, () => HttpResponse.json({ genre: null, total: 0, books: [] }));
+}
+
 export function graphqlFailsWith(operation, message) {
   return graphql.query(operation, () => HttpResponse.json({ errors: [{ message }] }));
 }

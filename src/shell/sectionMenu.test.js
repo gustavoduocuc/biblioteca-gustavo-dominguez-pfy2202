@@ -22,13 +22,14 @@ describe('The Section Menu', () => {
     expect(links[0]).toHaveTextContent('Inicio');
   });
 
-  it('announces Libros and Usuarios as coming soon', async () => {
+  it('keeps Libros and Usuarios as active sections', async () => {
     renderWithProviders({ path: '/' });
 
     const menu = await readMenu();
 
-    expect(within(menu).getByRole('link', { name: 'Libros, próximamente' })).toBeInTheDocument();
-    expect(within(menu).getByRole('link', { name: 'Usuarios, próximamente' })).toBeInTheDocument();
+    expect(within(menu).getByRole('link', { name: 'Libros' })).toBeInTheDocument();
+    expect(within(menu).getByRole('link', { name: 'Usuarios' })).toBeInTheDocument();
+    expect(within(menu).queryByText(/próximamente/i)).not.toBeInTheDocument();
   });
 
   it('marks Inicio on the home page', async () => {
@@ -72,5 +73,11 @@ describe('The Section Menu', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Página no encontrada' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Volver a Inicio' })).toHaveAttribute('href', '/');
     expect(screen.getByRole('link', { name: 'Lecturas para Todos' })).toHaveAttribute('href', '/');
+  });
+
+  it('shows the brand logo in the header', async () => {
+    renderWithProviders({ path: '/' });
+
+    expect(await screen.findByRole('img', { name: 'Lecturas para Todos' })).toBeInTheDocument();
   });
 });

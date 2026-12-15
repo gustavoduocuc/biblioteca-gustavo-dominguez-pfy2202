@@ -1,16 +1,22 @@
+import { Link } from 'react-router';
 import { Card } from '../../ui/Card/Card';
+import { focusRingClass } from '../../ui/focusRing';
 import { PageTitle } from '../../ui/PageTitle/PageTitle';
 
-const upcomingSections = [
+const sections = [
   {
     name: 'Libros',
+    to: '/libros',
     description: 'El catálogo por género, con las copias prestadas y disponibles de cada título.',
   },
   {
     name: 'Usuarios',
+    to: '/usuarios',
     description: 'Quién tiene libros prestados, con las fechas de préstamo y de devolución.',
   },
 ];
+
+const sectionLinkClass = `flex h-full min-h-11 flex-col gap-1 p-4 transition-colors duration-200 hover:border-accent ${focusRingClass}`;
 
 export function HomePage() {
   return (
@@ -21,14 +27,15 @@ export function HomePage() {
           Consulta los libros que cada persona tiene prestados y explora el catálogo por género.
         </p>
       </div>
-      <ul aria-label="Secciones próximas" className="grid list-none gap-4 p-0 sm:grid-cols-2">
-        {upcomingSections.map(function renderSection(section) {
+      <ul aria-label="Secciones" className="grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2">
+        {sections.map(function renderSection(section) {
           return (
             <li key={section.name}>
-              <Card as="div" className="flex h-full flex-col gap-1 p-4">
-                <h2 className="font-serif text-lg font-bold">{section.name}</h2>
-                <p className="text-sm leading-relaxed text-muted">{section.description}</p>
-                <p className="text-sm font-semibold text-accent">Próximamente</p>
+              <Card className="h-full">
+                <Link className={sectionLinkClass} to={section.to}>
+                  <h2 className="font-serif text-lg font-bold">{section.name}</h2>
+                  <p className="text-sm leading-relaxed text-muted">{section.description}</p>
+                </Link>
               </Card>
             </li>
           );

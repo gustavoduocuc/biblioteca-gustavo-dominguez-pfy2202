@@ -18,12 +18,12 @@ describe('The Route Table', () => {
     expect(shellChildren.at(-1).path).toBe('*');
   });
 
-  it('registers home and the sections that are coming soon', () => {
+  it('registers home, books, users and their detail routes', () => {
     const { children: shellChildren } = shellRoute;
     const paths = shellChildren.map(function pathOf(route) {
       return route.path === undefined ? 'index' : route.path;
     });
 
-    expect(paths).toEqual(['index', 'libros', 'usuarios', '*']);
+    expect(paths).toEqual(['index', 'libros', 'libros/:isbn', 'usuarios', 'usuarios/:id', '*']);
   });
 });
