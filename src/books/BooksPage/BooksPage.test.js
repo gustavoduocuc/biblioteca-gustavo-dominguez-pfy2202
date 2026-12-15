@@ -33,7 +33,7 @@ describe('The Books Page', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('No se pudieron cargar los libros.');
     server.resetHandlers();
-    await userEvent.click(screen.getByRole('button', { name: 'Reintentar' }));
+    userEvent.click(screen.getByRole('button', { name: 'Reintentar' }));
 
     await waitFor(function assertData() {
       expect(screen.getByText(/Mostrando/)).toBeInTheDocument();

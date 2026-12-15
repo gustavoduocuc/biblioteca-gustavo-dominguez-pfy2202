@@ -18,7 +18,7 @@ describe('The User Detail Page', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('No se pudieron cargar los préstamos.');
     server.resetHandlers();
-    await userEvent.click(screen.getByRole('button', { name: 'Reintentar' }));
+    userEvent.click(screen.getByRole('button', { name: 'Reintentar' }));
 
     await waitFor(function assertData() {
       expect(screen.getByRole('heading', { level: 1, name: 'Camila Rojas' })).toBeInTheDocument();
