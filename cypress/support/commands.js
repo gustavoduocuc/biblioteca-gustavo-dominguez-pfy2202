@@ -8,3 +8,10 @@ Cypress.Commands.add('simulateBackendFailure', (kind) => {
     win.localStorage.setItem('mockFail', kind);
   });
 });
+
+// Quita el fallo simulado para que el siguiente Reintentar vuelva a leer el mock sano.
+Cypress.Commands.add('recoverBackend', () => {
+  cy.window().then((win) => {
+    win.localStorage.removeItem('mockFail');
+  });
+});

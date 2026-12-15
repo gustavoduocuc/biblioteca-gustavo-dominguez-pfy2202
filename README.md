@@ -8,7 +8,7 @@ Sitio publicado: <https://gustavoduocuc.github.io/biblioteca-gustavo-dominguez-p
 
 ## Estado
 
-El proyecto está en construcción. Hoy están listos la estructura de la aplicación, el menú, la página de inicio y las pruebas; las secciones de libros y usuarios aparecen en el menú como "próximamente".
+El catálogo por género, el detalle de libro, la lista de usuarios con sus préstamos y los recorridos E2E están listos. El sitio se publica en GitHub Pages.
 
 ## Stack
 
@@ -49,6 +49,7 @@ Los recorridos E2E usan el puerto 3000: si algo más lo ocupa, libéralo antes d
 
 - **Jest + React Testing Library + MSW**: toda la red se simula con MSW. `npm run test:coverage` exige 90 % o más en sentencias, ramas, funciones y líneas.
 - **Cypress**: los recorridos viven en `cypress/e2e/`. Durante `npm run test:e2e` el servidor se levanta con instrumentación de cobertura, y `npm run coverage:e2e` falla si los recorridos cubren menos del 50 % de las líneas de `src/`. El informe navegable queda en `coverage-e2e/lcov-report/index.html`.
+- La tabla de cobertura E2E por métrica y la matriz requisito → spec están en [docs/e2e-coverage.md](docs/e2e-coverage.md).
 
 ## Estructura
 

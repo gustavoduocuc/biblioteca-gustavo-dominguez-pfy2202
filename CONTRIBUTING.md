@@ -47,7 +47,7 @@ npm start
 - Si una prueba falla, se corrige el código, no la prueba.
 - **Cobertura de Jest ≥ 90 %** en sentencias, ramas, funciones y líneas: `npm run test:coverage`. Si baja del umbral, la ejecución falla.
 - **Lint en 0**: `npm run lint` no admite errores ni advertencias. Si alguna vez hace falta un `eslint-disable`, va en una sola línea, nombra la regla y lleva un comentario que explique por qué.
-- **E2E con Cypress**: cada recorrido importante tiene su spec en `cypress/e2e/*.cy.js`, contra el mock del navegador. La cobertura de código de esos recorridos debe ser ≥ 50 % de líneas: `npm run coverage:e2e` después de `npm run test:e2e`.
+- **E2E con Cypress**: cada recorrido importante tiene su spec en `cypress/e2e/*.cy.js`, contra el mock del navegador. La cobertura de código de esos recorridos debe ser ≥ 50 % de líneas: `npm run coverage:e2e` después de `npm run test:e2e`. La tabla por métrica y la matriz requisito → spec están en [docs/e2e-coverage.md](docs/e2e-coverage.md).
 
 ## Antes de abrir un pull request
 
