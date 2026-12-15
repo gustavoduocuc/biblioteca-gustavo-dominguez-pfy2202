@@ -18,4 +18,13 @@ describe('The Users and loans journey', () => {
     cy.findByText('Camila Rojas').should('not.exist');
   });
 
+  it('tells when no user matches the search', () => {
+    cy.visit('/usuarios');
+
+    cy.findByLabelText('Buscar por nombre').type('zzz');
+
+    cy.findByText('No hay usuarios para mostrar.').should('be.visible');
+    cy.findAllByRole('link').filter('[href^="/usuarios/"]').should('have.length', 0);
+  });
+
 });
