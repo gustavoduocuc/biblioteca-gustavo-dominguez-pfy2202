@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSelector, createSlice } from '@reduxjs/toolkit';
 import { isAbortError } from '../api/isAbortError';
 import { getUsers } from '../api/users';
+import { selectSearch } from '../filters/filtersSlice';
 
 const initialState = {
   status: 'idle',
@@ -56,3 +57,16 @@ export const selectUsersSorted = createSelector([selectUsersState], function sor
     return left.name.localeCompare(right.name, 'es');
   });
 });
+
+export const selectUsersFiltered = createSelector(
+  [selectUsersSorted, selectSearch],
+  function filtered(users, search) {
+    const needle = search.trim().toLocaleLowerCase('es');
+    if (!needle) {
+      return users;
+    }
+    return users.filter(function matchesName(user) {
+      return user.name.toLocaleLowerCase('es').includes(needle);
+    });
+  }
+);
