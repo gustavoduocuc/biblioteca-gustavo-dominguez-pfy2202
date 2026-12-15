@@ -69,3 +69,33 @@ describe('The UserLoans Handler', () => {
     ]);
   });
 });
+
+describe('The UserLoans Simulated Failures', () => {
+  const originalEnv = process.env.NODE_ENV;
+
+  afterEach(() => {
+    process.env.NODE_ENV = originalEnv;
+    localStorage.clear();
+  });
+
+  it('fails UserLoans when mockFail asks for it outside production', async () => {
+    process.env.NODE_ENV = 'development';
+    localStorage.setItem('mockFail', 'userLoans');
+
+    const body = await queryGraphql('UserLoans', userLoansQuery, { id: 'u1' });
+
+    expect(body.errors).toEqual([
+      expect.objectContaining({ message: 'Error simulado del servidor.' }),
+    ]);
+  });
+
+  it('ignores mockFail for UserLoans in production', async () => {
+    process.env.NODE_ENV = 'production';
+    localStorage.setItem('mockFail', 'userLoans');
+
+    const body = await queryGraphql('UserLoans', userLoansQuery, { id: 'u8' });
+
+    expect(body.errors).toBeUndefined();
+    expect(body.data.user.loans).toEqual([]);
+  });
+});
