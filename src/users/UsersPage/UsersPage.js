@@ -5,14 +5,15 @@ import { Card } from '../../ui/Card/Card';
 import { focusRingClass } from '../../ui/focusRing';
 import { PageTitle } from '../../ui/PageTitle/PageTitle';
 import { StatusMessage } from '../../ui/StatusMessage/StatusMessage';
-import { fetchUsers, selectUsersSorted, selectUsersState } from '../usersSlice';
+import { UserSearchField } from '../UserSearchField/UserSearchField';
+import { fetchUsers, selectUsersFiltered, selectUsersState } from '../usersSlice';
 
 const linkClass = `flex min-h-11 items-center justify-between gap-3 p-4 ${focusRingClass}`;
 
 export function UsersPage() {
   const dispatch = useAppDispatch();
   const usersState = useAppSelector(selectUsersState);
-  const users = useAppSelector(selectUsersSorted);
+  const users = useAppSelector(selectUsersFiltered);
 
   useEffect(
     function loadUsers() {
@@ -24,17 +25,31 @@ export function UsersPage() {
     [dispatch]
   );
 
+  function handleRetry() {
+    dispatch(fetchUsers());
+  }
+
   return (
     <section className="flex flex-col gap-section">
       <div className="flex max-w-reading flex-col gap-3">
         <PageTitle>Usuarios</PageTitle>
         <p className="text-base text-muted">Personas socias y cuántos préstamos activos tienen.</p>
+        <UserSearchField />
       </div>
       {usersState.status === 'loading' || usersState.status === 'idle' ? (
         <StatusMessage kind="loading" message="Cargando usuarios…" />
       ) : null}
       {usersState.status === 'failed' ? (
-        <StatusMessage kind="error" message={usersState.error} />
+        <div className="flex flex-col gap-3">
+          <StatusMessage kind="error" message={usersState.error} />
+          <button
+            type="button"
+            className="inline-flex min-h-11 w-fit items-center rounded-control bg-accent px-4 font-semibold text-white"
+            onClick={handleRetry}
+          >
+            Reintentar
+          </button>
+        </div>
       ) : null}
       {usersState.status === 'succeeded' && users.length === 0 ? (
         <StatusMessage kind="empty" message="No hay usuarios para mostrar." />

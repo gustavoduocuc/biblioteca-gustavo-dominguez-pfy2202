@@ -7,6 +7,7 @@ import { loansForBook } from '../domain/bookLoans';
 import { booksByGenre } from '../domain/books';
 import { getCopyStatus } from '../domain/copies';
 import { getActiveLoans } from '../domain/loans';
+import { loansForUser } from '../domain/userLoans';
 import { isMockFailing } from './mockFailure';
 
 function failureResponse() {
@@ -154,6 +155,34 @@ export const handlers = [
         book: {
           ...catalogBook(book),
           loanHistory: loanGroups.loanHistory,
+        },
+      },
+    });
+  }),
+
+  graphql.query('UserLoans', function userLoansHandler(info) {
+    if (isMockFailing('userLoans')) {
+      return graphqlError('Error simulado del servidor.');
+    }
+
+    const id = info.variables?.id;
+    const user = users.find(function matchesId(item) {
+      return item.id === id;
+    });
+
+    if (!user) {
+      return graphqlError('No encontramos a esa persona.');
+    }
+
+    const loanGroups = loansForUser(user.id, loans, books);
+    const flatLoans = loanGroups.activeLoans.concat(loanGroups.loanHistory);
+
+    return HttpResponse.json({
+      data: {
+        user: {
+          id: user.id,
+          name: user.name,
+          loans: flatLoans,
         },
       },
     });

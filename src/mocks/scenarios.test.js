@@ -2,6 +2,7 @@ import { graphql, http, HttpResponse } from 'msw';
 import {
   graphqlFailsWith,
   graphqlRespondsEmptyBooks,
+  graphqlRespondsEmptyUserLoans,
   neverResponds,
   respondsSlowly,
   restFailsWith,
@@ -104,12 +105,32 @@ describe('The GraphQL Scenarios', () => {
     expect(detailBody.errors).toEqual([{ message: 'Fallo de detalle' }]);
   });
 
+  it('fails UserLoans with an error scenario', async () => {
+    server.use(graphqlFailsWith('UserLoans', 'Fallo de préstamos'));
+
+    const body = await queryGraphql('UserLoans');
+
+    expect(body.errors).toEqual([{ message: 'Fallo de préstamos' }]);
+  });
+
   it('answers BooksByGenre with an empty books scenario', async () => {
     server.use(graphqlRespondsEmptyBooks());
 
     const body = await queryGraphql('BooksByGenre');
 
     expect(body.data.booksByGenre).toEqual({ genre: null, total: 0, books: [] });
+  });
+
+  it('answers UserLoans with an empty loans scenario', async () => {
+    server.use(graphqlRespondsEmptyUserLoans());
+
+    const body = await queryGraphql('UserLoans');
+
+    expect(body.data.user).toEqual({
+      id: 'u-empty',
+      name: 'Sin préstamos',
+      loans: [],
+    });
   });
 });
 

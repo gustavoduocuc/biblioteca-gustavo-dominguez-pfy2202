@@ -1,7 +1,8 @@
+import { searchChanged } from '../filters/filtersSlice';
 import { restFailsWith, restRespondsEmpty } from '../mocks/scenarios';
 import { server } from '../mocks/server';
 import { createAppStore } from '../store/store';
-import { fetchUsers, selectUsersSorted } from './usersSlice';
+import { fetchUsers, selectUsersFiltered, selectUsersSorted } from './usersSlice';
 
 
 describe('The Users Slice', () => {
@@ -52,6 +53,79 @@ describe('The Users Slice', () => {
     };
 
     expect(selectUsersSorted(state)).toBe(selectUsersSorted(state));
+  });
+
+  it('filters users by search text case-insensitively', () => {
+    const state = {
+      filters: { genre: null, search: 'cam' },
+      users: {
+        status: 'succeeded',
+        items: [
+          { id: 'u1', name: 'Camila Rojas', activeLoans: 1 },
+          { id: 'u2', name: 'Javier Muñoz', activeLoans: 2 },
+        ],
+        error: null,
+      },
+    };
+
+    expect(selectUsersFiltered(state)).toEqual([
+      { id: 'u1', name: 'Camila Rojas', activeLoans: 1 },
+    ]);
+  });
+
+  it('returns all sorted users when search is empty', () => {
+    const state = {
+      filters: { genre: null, search: '  ' },
+      users: {
+        status: 'succeeded',
+        items: [
+          { id: 'u2', name: 'Zoe', activeLoans: 0 },
+          { id: 'u1', name: 'Ana', activeLoans: 1 },
+        ],
+        error: null,
+      },
+    };
+
+    expect(selectUsersFiltered(state).map((user) => user.name)).toEqual(['Ana', 'Zoe']);
+  });
+
+  it('returns an empty list when nothing matches', () => {
+    const state = {
+      filters: { genre: null, search: 'xyz' },
+      users: {
+        status: 'succeeded',
+        items: [{ id: 'u1', name: 'Camila Rojas', activeLoans: 1 }],
+        error: null,
+      },
+    };
+
+    expect(selectUsersFiltered(state)).toEqual([]);
+  });
+
+  it('memoizes the filtered users for the same state', () => {
+    const state = {
+      filters: { genre: null, search: 'a' },
+      users: {
+        status: 'succeeded',
+        items: [{ id: 'u1', name: 'Ana', activeLoans: 0 }],
+        error: null,
+      },
+    };
+
+    expect(selectUsersFiltered(state)).toBe(selectUsersFiltered(state));
+  });
+
+  it('updates the filtered list when search changes without refetching', async () => {
+    const store = createAppStore();
+    await store.dispatch(fetchUsers());
+    const before = selectUsersFiltered(store.getState());
+
+    store.dispatch(searchChanged('Ignacio'));
+
+    expect(selectUsersFiltered(store.getState())).toEqual([
+      expect.objectContaining({ name: 'Ignacio Fuentes' }),
+    ]);
+    expect(selectUsersFiltered(store.getState())).not.toBe(before);
   });
 
 });
