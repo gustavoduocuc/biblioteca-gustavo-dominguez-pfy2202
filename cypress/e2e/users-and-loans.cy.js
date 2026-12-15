@@ -44,4 +44,15 @@ describe('The Users and loans journey', () => {
     });
   });
 
+  it('lists returned books in the history', () => {
+    cy.visit('/usuarios/u6');
+
+    cy.findByRole('heading', { level: 1, name: 'Matías Contreras' }).should('be.visible');
+    cy.findByText('No tiene préstamos activos.').should('be.visible');
+    cy.findByRole('heading', { name: 'Historial' }).should('be.visible');
+    cy.findByRole('link', { name: 'Átomos en movimiento' }).should('be.visible');
+    cy.findByText(/Prestado el/).should('be.visible');
+    cy.findByText(/Devuelto el/).should('be.visible');
+  });
+
 });
