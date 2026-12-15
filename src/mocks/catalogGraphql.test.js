@@ -88,3 +88,43 @@ describe('The BooksByGenre Handler', () => {
     ]);
   });
 });
+
+const bookDetailQuery = `
+  query BookDetail($isbn: String!) {
+    book(isbn: $isbn) {
+      isbn
+      title
+      author
+      copies { total borrowed available }
+      activeLoans { loanDate dueDate user { id name } }
+      loanHistory { loanDate dueDate returnedAt user { id name } }
+    }
+  }
+`;
+
+describe('The BookDetail Handler', () => {
+  it('returns a book with active loans and history', async () => {
+    const body = await queryGraphql('BookDetail', bookDetailQuery, { isbn: '9788412345674' });
+
+    expect(body.errors).toBeUndefined();
+    expect(body.data.book.isbn).toBe('9788412345674');
+    expect(body.data.book.title).toBe('La casa de los espejos');
+    expect(body.data.book.copies).toEqual({
+      total: expect.any(Number),
+      borrowed: expect.any(Number),
+      available: expect.any(Number),
+    });
+    expect(body.data.book.activeLoans).toEqual([]);
+    expect(body.data.book.loanHistory).toHaveLength(1);
+    expect(body.data.book.loanHistory[0].returnedAt).toBe('2025-11-20');
+    expect(body.data.book.loanHistory[0].user.id).toBe('u1');
+  });
+
+  it('returns graphql errors for an unknown isbn', async () => {
+    const body = await queryGraphql('BookDetail', bookDetailQuery, { isbn: '0000000000000' });
+
+    expect(body.errors).toEqual([
+      expect.objectContaining({ message: expect.stringMatching(/libro|isbn/i) }),
+    ]);
+  });
+});

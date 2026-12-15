@@ -132,4 +132,30 @@ export const handlers = [
       },
     });
   }),
+
+  graphql.query('BookDetail', function bookDetailHandler(info) {
+    if (isMockFailing('bookDetail')) {
+      return graphqlError('Error simulado del servidor.');
+    }
+
+    const isbn = info.variables?.isbn;
+    const book = books.find(function matchesIsbn(item) {
+      return item.isbn === isbn;
+    });
+
+    if (!book) {
+      return graphqlError('No encontramos ese libro.');
+    }
+
+    const loanGroups = loansForBook(book.isbn, loans, users);
+
+    return HttpResponse.json({
+      data: {
+        book: {
+          ...catalogBook(book),
+          loanHistory: loanGroups.loanHistory,
+        },
+      },
+    });
+  }),
 ];
