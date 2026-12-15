@@ -33,4 +33,12 @@ describe('The Book detail journey', () => {
     cy.findByText(/Devuelto el/).should('be.visible');
   });
 
+  it('explains when nobody has borrowed the book', () => {
+    cy.visit('/libros/9788412345698');
+
+    cy.findByRole('heading', { level: 1, name: 'El río secreto' }).should('be.visible');
+    cy.findByText('Nadie tiene una copia prestada hoy.').should('be.visible');
+    cy.findByText('Aún no hay préstamos devueltos.').should('be.visible');
+  });
+
 });
