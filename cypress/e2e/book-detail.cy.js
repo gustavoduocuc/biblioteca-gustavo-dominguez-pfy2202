@@ -11,4 +11,17 @@ describe('The Book detail journey', () => {
     cy.findByText(/Prestadas/).should('be.visible');
   });
 
+  it('lists the active loans with borrower and dates', () => {
+    cy.visit('/libros/9788412345759');
+
+    cy.findByRole('heading', { name: 'Préstamos activos' }).should('be.visible');
+    cy.findByRole('link', { name: 'Camila Rojas' }).should('be.visible');
+    cy.findByRole('link', { name: 'Javier Muñoz' }).should('be.visible');
+    cy.findByRole('link', { name: 'Valentina Díaz' }).should('be.visible');
+    cy.findByRole('link', { name: 'Sebastián Pérez' }).should('be.visible');
+    cy.findByRole('link', { name: 'Florencia Silva' }).should('be.visible');
+    cy.findAllByText(/Prestado el/).should('have.length', 5);
+    cy.findAllByText(/Vence el/).should('have.length', 5);
+  });
+
 });
