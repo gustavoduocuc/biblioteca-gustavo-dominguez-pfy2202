@@ -51,4 +51,15 @@ describe('The Errors and empty states journey', () => {
     cy.findByRole('heading', { level: 1, name: 'Camila Rojas' }).should('be.visible');
   });
 
+  it('announces a users list failure from the menu', () => {
+    cy.simulateBackendFailure('users');
+    cy.visit('/');
+
+    cy.findByRole('navigation', { name: 'Secciones' }).findByRole('link', { name: 'Usuarios' }).click();
+
+    cy.location('pathname').should('eq', '/usuarios');
+    cy.findByRole('alert').should('be.visible');
+    cy.findByText('Camila Rojas').should('not.exist');
+  });
+
 });
