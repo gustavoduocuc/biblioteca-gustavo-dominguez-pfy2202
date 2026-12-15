@@ -27,4 +27,21 @@ describe('The Users and loans journey', () => {
     cy.findAllByRole('link').filter('[href^="/usuarios/"]').should('have.length', 0);
   });
 
+  it('shows each borrowed book with title, author, ISBN and dates', () => {
+    cy.visit('/usuarios/u2');
+
+    cy.findByRole('heading', { level: 1, name: 'Javier Muñoz' }).should('be.visible');
+    cy.findByRole('table').within(() => {
+      cy.findByRole('link', { name: 'Noches de papel' }).should('be.visible');
+      cy.findByRole('link', { name: 'Tierra de nadie' }).should('be.visible');
+      cy.findByText('Martín Soto').should('be.visible');
+      cy.findByText('Clara Vidal').should('be.visible');
+      cy.findByText('ISBN 9788412345681').should('be.visible');
+      cy.findByText('ISBN 9788412345759').should('be.visible');
+      cy.findByRole('columnheader', { name: 'Préstamo' }).should('be.visible');
+      cy.findByRole('columnheader', { name: 'Devolución' }).should('be.visible');
+      cy.get('time').should('have.length.at.least', 4);
+    });
+  });
+
 });
