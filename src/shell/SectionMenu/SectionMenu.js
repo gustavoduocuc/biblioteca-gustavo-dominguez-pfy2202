@@ -8,7 +8,7 @@ const linkCurrentClass = `${linkBaseClass} bg-accent-soft font-semibold text-acc
 const linkOtherClass = `${linkBaseClass} text-muted hover:bg-background hover:text-text`;
 
 const sections = [
-  { label: 'Inicio', to: '/' },
+  { label: 'Inicio', to: '/', end: true },
   { label: 'Libros', to: '/libros' },
   { label: 'Usuarios', to: '/usuarios' },
 ];
@@ -25,7 +25,7 @@ function SectionLink(props) {
   const section = props.section;
 
   return (
-    <NavLink className={sectionLinkClass} to={section.to} end>
+    <NavLink className={sectionLinkClass} to={section.to} end={section.end}>
       {section.label}
     </NavLink>
   );
