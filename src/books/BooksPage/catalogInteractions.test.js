@@ -10,7 +10,7 @@ describe('The Books Catalog Interactions', () => {
 
     const select = screen.getByLabelText('Género');
     await waitFor(function optionsReady() {
-      expect(select.querySelector('option[value="historia"]')).not.toBeNull();
+      expect(within(select).getByRole('option', { name: 'Historia' })).toBeInTheDocument();
     });
     await userEvent.selectOptions(select, 'historia');
 
@@ -32,8 +32,7 @@ describe('The Books Catalog Interactions', () => {
   it('opens the book detail from a card', async () => {
     renderWithProviders({ path: '/libros?genero=ciencia' });
 
-    const title = await screen.findByRole('heading', { name: 'Átomos en movimiento' });
-    await userEvent.click(title.closest('a'));
+    await userEvent.click(await screen.findByRole('link', { name: /Átomos en movimiento/i }));
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Átomos en movimiento' })).toBeInTheDocument();
   });
@@ -51,10 +50,8 @@ describe('The Books Catalog Interactions', () => {
   it('keeps borrower links outside book links on the list', async () => {
     renderWithProviders({ path: '/libros?genero=ficcion' });
 
-    const card = (await screen.findByRole('heading', { name: 'Tierra de nadie' })).closest('article');
-    const bookLink = within(card).getByRole('link', { name: /Tierra de nadie/i });
-    const borrowerLink = within(card).getByRole('link', { name: 'Camila Rojas' });
-
-    expect(bookLink.contains(borrowerLink)).toBe(false);
+    const bookLink = await screen.findByRole('link', { name: /Tierra de nadie/i });
+    expect(within(bookLink).queryByRole('link', { name: 'Camila Rojas' })).toBeNull();
+    expect(screen.getByRole('link', { name: 'Camila Rojas' })).toHaveAttribute('href', '/usuarios/u1');
   });
 });

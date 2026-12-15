@@ -41,14 +41,13 @@ describe('The Book Detail Page', () => {
     expect(screen.getByText(/Nadie tiene una copia prestada hoy/)).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Historial' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Camila Rojas' })).toHaveAttribute('href', '/usuarios/u1');
-    expect(document.querySelector('time[datetime="2025-11-20"]')).not.toBeNull();
+    expect(screen.getByText(/20 nov 2025|20 nov\. 2025/i)).toBeInTheDocument();
   });
 
   it('opens from the catalog list', async () => {
     renderWithProviders({ path: '/libros?genero=ciencia' });
 
-    const title = await screen.findByRole('heading', { name: 'Átomos en movimiento' });
-    await userEvent.click(title.closest('a'));
+    await userEvent.click(await screen.findByRole('link', { name: /Átomos en movimiento/i }));
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Átomos en movimiento' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Préstamos activos' })).toBeInTheDocument();
