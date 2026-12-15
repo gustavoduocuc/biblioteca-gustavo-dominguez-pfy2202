@@ -3,25 +3,25 @@
 @tailwind utilities;
 
 :root {
-  --color-background: #f6f5fb;
+  --color-background: #f2f6f4;
   --color-surface: #ffffff;
-  --color-text: #1c1b2e;
-  --color-muted: #54536b;
-  --color-accent: #4338ca;
-  --color-accent-strong: #3730a3;
-  --color-accent-soft: #e0e7ff;
+  --color-text: #1a2421;
+  --color-muted: #4d5c56;
+  --color-accent: #0f6b5c;
+  --color-accent-strong: #0a4f44;
+  --color-accent-soft: #d8eee8;
   --color-danger: #b42318;
   --color-danger-soft: #fdecea;
-  --color-line: #dcdaf0;
-  --color-field: #6b6a8a;
+  --color-line: #d3e0da;
+  --color-field: #5a6b64;
 
   --radius-card: 1rem;
   --radius-control: 0.625rem;
   --radius-pill: 9999px;
 
-  --shadow-card: 0 1px 2px rgb(28 27 46 / 0.06), 0 1px 3px rgb(28 27 46 / 0.04);
-  --shadow-header: 0 1px 0 var(--color-line), 0 2px 8px rgb(28 27 46 / 0.06);
-  --shadow-menu: 0 -2px 8px rgb(28 27 46 / 0.08);
+  --shadow-card: 0 1px 2px rgb(26 36 33 / 0.06), 0 1px 3px rgb(26 36 33 / 0.04);
+  --shadow-header: 0 1px 0 var(--color-line), 0 2px 8px rgb(26 36 33 / 0.06);
+  --shadow-menu: 0 -2px 8px rgb(26 36 33 / 0.08);
 
   --size-page: 72rem;
   --size-reading: 40rem;
