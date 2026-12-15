@@ -36,4 +36,17 @@ describe('The Navigation journey', () => {
     cy.location('pathname').should('eq', '/libros');
   });
 
+  it('opens each known address directly', () => {
+    cy.visit('/libros');
+    cy.findByRole('heading', { level: 1, name: 'Libros' }).should('be.visible');
+
+    cy.visit('/libros/9788412345759');
+    cy.findByRole('heading', { level: 1, name: 'Tierra de nadie' }).should('be.visible');
+
+    cy.visit('/usuarios');
+    cy.findByRole('heading', { level: 1, name: 'Usuarios' }).should('be.visible');
+
+    cy.visit('/usuarios/u1');
+    cy.findByRole('heading', { level: 1, name: 'Camila Rojas' }).should('be.visible');
+  });
 });
