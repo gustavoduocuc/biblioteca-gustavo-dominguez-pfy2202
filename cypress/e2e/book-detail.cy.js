@@ -41,4 +41,13 @@ describe('The Book detail journey', () => {
     cy.findByText('Aún no hay préstamos devueltos.').should('be.visible');
   });
 
+  it('shows a not found notice for an unknown ISBN', () => {
+    cy.visit('/libros/0000000000000');
+
+    cy.findByText('No encontramos ese libro.').should('be.visible');
+    cy.findByRole('link', { name: 'Volver a libros' }).click();
+
+    cy.location('pathname').should('eq', '/libros');
+  });
+
 });
