@@ -8,9 +8,9 @@ const linkCurrentClass = `${linkBaseClass} bg-accent-soft font-semibold text-acc
 const linkOtherClass = `${linkBaseClass} text-muted hover:bg-background hover:text-text`;
 
 const sections = [
-  { label: 'Inicio', to: '/', soon: false },
-  { label: 'Libros', to: '/libros', soon: true },
-  { label: 'Usuarios', to: '/usuarios', soon: true },
+  { label: 'Inicio', to: '/' },
+  { label: 'Libros', to: '/libros' },
+  { label: 'Usuarios', to: '/usuarios' },
 ];
 
 function sectionLinkClass(state) {
@@ -23,16 +23,10 @@ function sectionLinkClass(state) {
 
 function SectionLink(props) {
   const section = props.section;
-  const accessibleName = section.soon ? `${section.label}, próximamente` : undefined;
 
   return (
-    <NavLink aria-label={accessibleName} className={sectionLinkClass} to={section.to} end>
+    <NavLink className={sectionLinkClass} to={section.to} end>
       {section.label}
-      {section.soon && (
-        <span aria-hidden="true" className="text-[0.625rem] font-normal uppercase tracking-wide">
-          Próximamente
-        </span>
-      )}
     </NavLink>
   );
 }
