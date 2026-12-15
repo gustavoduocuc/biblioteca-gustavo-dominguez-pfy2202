@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router';
 import { selectGenresState } from '../catalog/catalogSlice';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
@@ -11,9 +11,24 @@ export function useGenreSearchParam() {
   const searchParamsTuple = useSearchParams();
   const searchParams = searchParamsTuple[0];
   const setSearchParams = searchParamsTuple[1];
+  const previousSearchRef = useRef(null);
+  const previousGenresStatusRef = useRef(genres.status);
 
   useEffect(
     function hydrateFromUrl() {
+      const currentSearch = searchParams.toString();
+      const isFirstRun = previousSearchRef.current === null;
+      const searchChanged = previousSearchRef.current !== currentSearch;
+      const genresJustLoaded =
+        previousGenresStatusRef.current !== 'succeeded' && genres.status === 'succeeded';
+      previousSearchRef.current = currentSearch;
+      previousGenresStatusRef.current = genres.status;
+
+      // Hidratar al montar, cuando la URL cambia, o cuando llegan los géneros para validar.
+      if (!isFirstRun && !searchChanged && !genresJustLoaded) {
+        return;
+      }
+
       const fromUrl = searchParams.get('genero');
       if (!fromUrl) {
         return;
