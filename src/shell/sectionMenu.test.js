@@ -68,6 +68,15 @@ describe('The Section Menu', () => {
     expect(marked[0]).toHaveTextContent('Usuarios');
   });
 
+  it('marks Usuarios on a user file', async () => {
+    renderWithProviders({ path: '/usuarios/u1' });
+
+    const marked = markedLinks(await readMenu());
+
+    expect(marked).toHaveLength(1);
+    expect(marked[0]).toHaveTextContent('Usuarios');
+  });
+
   it('marks no section on an unknown address', async () => {
     renderWithProviders({ path: '/no-existe' });
 
