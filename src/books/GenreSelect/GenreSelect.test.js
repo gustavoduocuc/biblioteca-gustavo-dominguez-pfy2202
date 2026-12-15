@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { fetchGenres } from '../../catalog/catalogSlice';
 import { renderWithProviders } from '../../testing/renderWithProviders';
@@ -13,7 +13,7 @@ describe('The Genre Select', () => {
     expect(select).toBeInTheDocument();
 
     await waitFor(function assertOptions() {
-      expect(select.querySelectorAll('option').length).toBe(8);
+      expect(within(select).getAllByRole('option')).toHaveLength(8);
     });
 
     await userEvent.selectOptions(select, 'ficcion');
