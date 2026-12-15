@@ -9,4 +9,31 @@ describe('The Navigation journey', () => {
     cy.findByRole('heading', { level: 1, name: 'Lecturas para Todos' }).should('be.visible');
   });
 
+  it('moves back and forward through the visited sections', () => {
+    cy.visit('/');
+
+    cy.findByRole('navigation', { name: 'Secciones' }).findByRole('link', { name: 'Libros' }).click();
+    cy.location('pathname').should('eq', '/libros');
+    cy.findByRole('heading', { level: 1, name: 'Libros' }).should('be.visible');
+
+    cy.findByRole('navigation', { name: 'Secciones' }).findByRole('link', { name: 'Usuarios' }).click();
+    cy.location('pathname').should('eq', '/usuarios');
+    cy.findByRole('heading', { level: 1, name: 'Usuarios' }).should('be.visible');
+
+    cy.go('back');
+    cy.location('pathname').should('eq', '/libros');
+    cy.findByRole('navigation', { name: 'Secciones' })
+      .findByRole('link', { name: 'Libros' })
+      .should('have.attr', 'aria-current', 'page');
+
+    cy.go('back');
+    cy.location('pathname').should('eq', '/');
+    cy.findByRole('navigation', { name: 'Secciones' })
+      .findByRole('link', { name: 'Inicio' })
+      .should('have.attr', 'aria-current', 'page');
+
+    cy.go('forward');
+    cy.location('pathname').should('eq', '/libros');
+  });
+
 });
