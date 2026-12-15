@@ -1,7 +1,7 @@
 import { ApolloClient, InMemoryCache } from '@apollo/client';
 import { HttpLink } from '@apollo/client/link/http';
 import { ApolloProvider } from '@apollo/client/react';
-import { render, waitFor } from '@testing-library/react';
+import { act, render, waitFor } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { fetchGenres } from '../catalog/catalogSlice';
@@ -40,7 +40,7 @@ function renderProbe(path) {
 describe('useGenreSearchParam', () => {
   it('hydrates the selected genre from the URL', async () => {
     const view = renderProbe('/libros?genero=ciencia');
-    await view.store.dispatch(fetchGenres());
+    await act(() => view.store.dispatch(fetchGenres()));
 
     await waitFor(function assertGenre() {
       expect(view.store.getState().filters.genre).toBe('ciencia');
@@ -49,7 +49,7 @@ describe('useGenreSearchParam', () => {
 
   it('ignores an unknown genre in the URL once genres are loaded', async () => {
     const view = renderProbe('/libros?genero=no-existe');
-    await view.store.dispatch(fetchGenres());
+    await act(() => view.store.dispatch(fetchGenres()));
 
     await waitFor(function assertIgnored() {
       expect(view.store.getState().filters.genre).toBeNull();
@@ -58,8 +58,10 @@ describe('useGenreSearchParam', () => {
 
   it('writes the selected genre to the URL', async () => {
     const view = renderProbe('/libros');
-    await view.store.dispatch(fetchGenres());
-    view.store.dispatch(genreSelected('poesia'));
+    await act(() => view.store.dispatch(fetchGenres()));
+    act(() => {
+      view.store.dispatch(genreSelected('poesia'));
+    });
 
     await waitFor(function assertUrl() {
       expect(view.router.state.location.search).toContain('genero=poesia');
@@ -68,11 +70,13 @@ describe('useGenreSearchParam', () => {
 
   it('keeps the genre in the store after navigating away and back', async () => {
     const view = renderProbe('/libros');
-    await view.store.dispatch(fetchGenres());
-    view.store.dispatch(genreSelected('historia'));
+    await act(() => view.store.dispatch(fetchGenres()));
+    act(() => {
+      view.store.dispatch(genreSelected('historia'));
+    });
 
-    await view.router.navigate('/');
-    await view.router.navigate('/libros');
+    await act(() => view.router.navigate('/'));
+    await act(() => view.router.navigate('/libros'));
 
     expect(view.store.getState().filters.genre).toBe('historia');
   });
