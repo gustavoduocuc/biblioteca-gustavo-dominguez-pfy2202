@@ -8,8 +8,6 @@ describe('The App Store', () => {
       filters: { genre: null, search: '' },
       catalog: {
         genres: { status: 'idle', items: [], error: null },
-        books: { status: 'idle', items: [], total: 0, error: null, genre: null, requestId: null },
-
       },
       users: { status: 'idle', items: [], error: null },
     });
