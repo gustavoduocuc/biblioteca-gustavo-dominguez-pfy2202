@@ -21,6 +21,16 @@ describe('The Book Card', () => {
     expect(screen.getByText('Prestado hoy a')).toBeInTheDocument();
   });
 
+  it('omits the borrowers section when nobody has the book', () => {
+    render(
+      <MemoryRouter>
+        <BookCard book={{ ...lentBook, copies: { total: 2, borrowed: 0, available: 2 }, activeLoans: [] }} />
+      </MemoryRouter>
+    );
+
+    expect(screen.queryByText('Prestado hoy a')).not.toBeInTheDocument();
+  });
+
   it('shows title, author, isbn, copies and borrower links', () => {
     render(
       <MemoryRouter>
