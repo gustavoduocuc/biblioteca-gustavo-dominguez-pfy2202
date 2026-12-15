@@ -9,4 +9,13 @@ describe('The Users and loans journey', () => {
     cy.findByRole('link', { name: /Ignacio Fuentes/i }).should('contain', '0 préstamos activos');
   });
 
+  it('finds users by name ignoring case', () => {
+    cy.visit('/usuarios');
+
+    cy.findByLabelText('Buscar por nombre').type('MATÍAS');
+
+    cy.findByText('Matías Contreras').should('be.visible');
+    cy.findByText('Camila Rojas').should('not.exist');
+  });
+
 });
