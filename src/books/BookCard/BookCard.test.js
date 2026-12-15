@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router';
 import { BookCard } from './BookCard';
 
 describe('The Book Card', () => {
-  it('shows title, author, isbn and copies', () => {
+  it('shows title, author, isbn, copies and borrower links', () => {
     render(
       <MemoryRouter>
         <BookCard
@@ -12,6 +12,13 @@ describe('The Book Card', () => {
             title: 'La casa de los espejos',
             author: 'Elena Ríos',
             copies: { total: 3, borrowed: 1, available: 2 },
+            activeLoans: [
+              {
+                loanDate: '2026-01-05',
+                dueDate: '2026-01-26',
+                user: { id: 'u1', name: 'Camila Rojas' },
+              },
+            ],
           }}
         />
       </MemoryRouter>
@@ -22,6 +29,37 @@ describe('The Book Card', () => {
     expect(screen.getByText('ISBN 9788412345674')).toBeInTheDocument();
     expect(screen.getByText(/Prestadas 1/)).toBeInTheDocument();
     expect(screen.getByText(/Disponibles 2/)).toBeInTheDocument();
-    expect(screen.getByRole('link')).toHaveAttribute('href', '/libros/9788412345674');
+    expect(screen.getByRole('img', { name: /copias/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /La casa de los espejos/i })).toHaveAttribute(
+      'href',
+      '/libros/9788412345674'
+    );
+    expect(screen.getByRole('link', { name: 'Camila Rojas' })).toHaveAttribute('href', '/usuarios/u1');
+  });
+
+  it('keeps the borrower link outside the book link', () => {
+    render(
+      <MemoryRouter>
+        <BookCard
+          book={{
+            isbn: '9788412345674',
+            title: 'La casa de los espejos',
+            author: 'Elena Ríos',
+            copies: { total: 3, borrowed: 1, available: 2 },
+            activeLoans: [
+              {
+                loanDate: '2026-01-05',
+                dueDate: '2026-01-26',
+                user: { id: 'u1', name: 'Camila Rojas' },
+              },
+            ],
+          }}
+        />
+      </MemoryRouter>
+    );
+
+    const bookLink = screen.getByRole('link', { name: /La casa de los espejos/i });
+    const borrowerLink = screen.getByRole('link', { name: 'Camila Rojas' });
+    expect(bookLink.contains(borrowerLink)).toBe(false);
   });
 });
