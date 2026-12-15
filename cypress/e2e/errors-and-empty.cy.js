@@ -38,4 +38,17 @@ describe('The Errors and empty states journey', () => {
     cy.findByRole('heading', { level: 1, name: 'Tierra de nadie' }).should('be.visible');
   });
 
+  it('announces a user file failure and recovers on retry', () => {
+    cy.simulateBackendFailure('userLoans');
+    cy.visit('/usuarios/u1');
+
+    cy.findByRole('alert').should('be.visible');
+    cy.window().then((win) => {
+      win.localStorage.removeItem('mockFail');
+    });
+    cy.findByRole('button', { name: 'Reintentar' }).click();
+
+    cy.findByRole('heading', { level: 1, name: 'Camila Rojas' }).should('be.visible');
+  });
+
 });
