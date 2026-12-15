@@ -11,4 +11,15 @@ describe('The Browse by genre journey', () => {
     cy.location('search').should('eq', '?genero=ciencia');
   });
 
+  it('shows at most 10 books and the total counter', () => {
+    cy.visit('/libros');
+
+    cy.findByLabelText('Género').select('Ficción');
+
+    cy.findByText('Mostrando 10 de 12').should('be.visible');
+    cy.findAllByRole('heading', { level: 3 }).should('have.length', 10);
+    cy.findByRole('heading', { level: 3, name: 'Voces del sur' }).should('not.exist');
+    cy.findByRole('heading', { level: 3, name: 'La ciudad dormida' }).should('not.exist');
+  });
+
 });
