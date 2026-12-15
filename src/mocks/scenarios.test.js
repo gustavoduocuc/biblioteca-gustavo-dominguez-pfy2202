@@ -7,13 +7,11 @@ import {
   respondsSlowly,
   restFailsWith,
   restRespondsEmpty,
-  restRespondsEmptyBooks,
 } from './scenarios';
 import { server } from './server';
 
 const resourcePath = '/api/resources';
 const genresPath = '/api/genres';
-const booksPath = '/api/books';
 const usersPath = '/api/users';
 
 function queryGraphql(operationName) {
@@ -60,24 +58,17 @@ describe('The REST Scenarios', () => {
   it('fails the library endpoints with an error scenario', async () => {
     server.use(
       restFailsWith(genresPath, 500),
-      restFailsWith(booksPath, 500),
       restFailsWith(usersPath, 500)
     );
 
     expect((await fetch(genresPath)).status).toBe(500);
-    expect((await fetch(booksPath)).status).toBe(500);
     expect((await fetch(usersPath)).status).toBe(500);
   });
 
   it('answers the library endpoints with empty scenarios', async () => {
-    server.use(
-      restRespondsEmpty(genresPath),
-      restRespondsEmptyBooks(booksPath),
-      restRespondsEmpty(usersPath)
-    );
+    server.use(restRespondsEmpty(genresPath), restRespondsEmpty(usersPath));
 
     expect(await (await fetch(genresPath)).json()).toEqual([]);
-    expect(await (await fetch(booksPath)).json()).toEqual({ genre: null, total: 0, books: [] });
     expect(await (await fetch(usersPath)).json()).toEqual([]);
   });
 });

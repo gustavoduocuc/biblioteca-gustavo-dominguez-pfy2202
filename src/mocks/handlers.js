@@ -32,22 +32,14 @@ function genreExists(genreId) {
   });
 }
 
-function bookSummary(book) {
-  const copies = getCopyStatus(book, loans);
+function catalogBook(book) {
+  const loanGroups = loansForBook(book.isbn, loans, users);
   return {
     isbn: book.isbn,
     title: book.title,
     author: book.author,
     genre: book.genre,
-    copies,
-  };
-}
-
-function catalogBook(book) {
-  const summary = bookSummary(book);
-  const loanGroups = loansForBook(book.isbn, loans, users);
-  return {
-    ...summary,
+    copies: getCopyStatus(book, loans),
     activeLoans: loanGroups.activeLoans,
   };
 }
@@ -64,28 +56,6 @@ export const handlers = [
       return failureResponse();
     }
     return HttpResponse.json(genres);
-  }),
-
-  http.get('/api/books', function booksHandler({ request }) {
-    if (isMockFailing('books')) {
-      return failureResponse();
-    }
-
-    const url = new URL(request.url);
-    const genre = url.searchParams.get('genre');
-    const limit = parseLimit(url.searchParams.get('limit'));
-    const matching = genre
-      ? books.filter(function matchesGenre(book) {
-          return book.genre === genre;
-        })
-      : books;
-    const selected = genre ? booksByGenre(books, genre, limit) : matching.slice(0, limit);
-
-    return HttpResponse.json({
-      genre: genre || null,
-      total: matching.length,
-      books: selected.map(bookSummary),
-    });
   }),
 
   http.get('/api/users', function usersHandler() {
