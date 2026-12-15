@@ -2,7 +2,25 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { BookCard } from './BookCard';
 
+const lentBook = {
+  isbn: '9788412345681',
+  title: 'Noches de papel',
+  author: 'Martín Soto',
+  copies: { total: 2, borrowed: 1, available: 1 },
+  activeLoans: [{ loanDate: '2026-01-10', dueDate: '2026-01-31', user: { id: 'u2', name: 'Javier Muñoz' } }],
+};
+
 describe('The Book Card', () => {
+  it('labels who has the book today', () => {
+    render(
+      <MemoryRouter>
+        <BookCard book={lentBook} />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText('Prestado hoy a')).toBeInTheDocument();
+  });
+
   it('shows title, author, isbn, copies and borrower links', () => {
     render(
       <MemoryRouter>

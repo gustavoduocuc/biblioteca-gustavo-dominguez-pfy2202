@@ -19,7 +19,8 @@ export function BookCard(props) {
           <IsbnTag isbn={book.isbn} />
           <CopyStatus copies={book.copies} />
         </Link>
-        <div className="border-t border-line px-4 pb-4 pt-2">
+        <div className="flex flex-col gap-1 border-t border-line px-4 pb-4 pt-2">
+          <p className="text-xs font-semibold text-muted">Prestado hoy a</p>
           <BorrowerList activeLoans={book.activeLoans} />
         </div>
       </div>
