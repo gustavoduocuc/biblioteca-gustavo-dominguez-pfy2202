@@ -28,4 +28,16 @@ describe('The Cross navigation journey', () => {
     cy.findAllByRole('heading', { level: 3 }).should('have.length', 3);
   });
 
+  it('keeps the genre after reloading the page', () => {
+    cy.visit('/libros?genero=historia');
+
+    cy.findByLabelText('Género').should('have.value', 'historia');
+    cy.findAllByRole('heading', { level: 3 }).should('have.length', 2);
+
+    cy.reload();
+
+    cy.findByLabelText('Género').should('have.value', 'historia');
+    cy.findAllByRole('heading', { level: 3 }).should('have.length', 2);
+  });
+
 });
