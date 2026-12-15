@@ -5,7 +5,7 @@ Convenciones que seguimos en el equipo para mantener el proyecto ordenado y con 
 ## Requisitos
 
 - Node.js 22 (la versión está en `.nvmrc`; con nvm, `nvm use`) y npm.
-- Para los recorridos E2E, el puerto 3000 libre.
+- Para los recorridos E2E, el puerto 3000 libre (o usa otro puerto como se explica en [docs/e2e-coverage.md](docs/e2e-coverage.md)).
 
 ```bash
 npm install
