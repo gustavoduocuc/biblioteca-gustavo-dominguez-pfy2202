@@ -25,4 +25,17 @@ describe('The Errors and empty states journey', () => {
     cy.findAllByRole('heading', { level: 3 }).should('have.length.at.least', 1);
   });
 
+  it('announces a book detail failure and recovers on retry', () => {
+    cy.simulateBackendFailure('bookDetail');
+    cy.visit('/libros/9788412345759');
+
+    cy.findByRole('alert').should('be.visible');
+    cy.window().then((win) => {
+      win.localStorage.removeItem('mockFail');
+    });
+    cy.findByRole('button', { name: 'Reintentar' }).click();
+
+    cy.findByRole('heading', { level: 1, name: 'Tierra de nadie' }).should('be.visible');
+  });
+
 });
