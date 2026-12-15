@@ -97,4 +97,6 @@ Antes de confiar en una spec nueva se rompe la app a propósito (cambio temporal
 | Dejar de escribir `genero` en la URL | `cross-navigation.cy.js` | Falló al conservar el filtro al volver. Tras restaurar, verde. |
 | Quitar la ruta comodín de no encontrado | `navigation.cy.js` (`shows the not found page…`) | Falló: no encontró "Página no encontrada". Tras restaurar, verde. |
 
+Las mutaciones de la tabla no se versionaron: solo se usaron para comprobar que la spec falla.
+
 Para repetir una verificación: cambia un texto o ruta visible en `src/`, corre solo esa spec, confirma el fallo, restaura con `git checkout -- src` y vuelve a correr.
