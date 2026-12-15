@@ -1,0 +1,90 @@
+import { books } from '../data/books';
+
+async function queryGraphql(operationName, query, variables = {}) {
+  const response = await fetch('/graphql', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ operationName, query, variables }),
+  });
+  return response.json();
+}
+
+const booksByGenreQuery = `
+  query BooksByGenre($genre: String, $limit: Int) {
+    booksByGenre(genre: $genre, limit: $limit) {
+      genre
+      total
+      books {
+        isbn
+        title
+        author
+        copies { total borrowed available }
+        activeLoans { loanDate dueDate user { id name } }
+      }
+    }
+  }
+`;
+
+describe('The BooksByGenre Handler', () => {
+  it('returns books of a genre with copies and active loans', async () => {
+    const body = await queryGraphql('BooksByGenre', booksByGenreQuery, { genre: 'ciencia' });
+
+    expect(body.errors).toBeUndefined();
+    expect(body.data.booksByGenre.genre).toBe('ciencia');
+    expect(body.data.booksByGenre.total).toBe(3);
+    expect(body.data.booksByGenre.books).toHaveLength(3);
+    body.data.booksByGenre.books.forEach(function assertBook(book) {
+      expect(typeof book.isbn).toBe('string');
+      expect(typeof book.title).toBe('string');
+      expect(typeof book.author).toBe('string');
+      expect(book.copies).toEqual({
+        total: expect.any(Number),
+        borrowed: expect.any(Number),
+        available: expect.any(Number),
+      });
+      expect(Array.isArray(book.activeLoans)).toBe(true);
+      book.activeLoans.forEach(function assertLoan(loan) {
+        expect(typeof loan.loanDate).toBe('string');
+        expect(typeof loan.dueDate).toBe('string');
+        expect(typeof loan.user.id).toBe('string');
+        expect(typeof loan.user.name).toBe('string');
+      });
+    });
+  });
+
+  it('limits fiction to ten books while reporting the genre total', async () => {
+    const fictionTotal = books.filter(function isFiction(book) {
+      return book.genre === 'ficcion';
+    }).length;
+    const body = await queryGraphql('BooksByGenre', booksByGenreQuery, { genre: 'ficcion' });
+
+    expect(body.data.booksByGenre.books).toHaveLength(10);
+    expect(body.data.booksByGenre.total).toBe(fictionTotal);
+    expect(body.data.booksByGenre.total).toBeGreaterThan(10);
+  });
+
+  it('respects an explicit limit', async () => {
+    const body = await queryGraphql('BooksByGenre', booksByGenreQuery, {
+      genre: 'ficcion',
+      limit: 3,
+    });
+
+    expect(body.data.booksByGenre.books).toHaveLength(3);
+    expect(body.data.booksByGenre.total).toBeGreaterThan(3);
+  });
+
+  it('answers an empty list without errors for a genre without books', async () => {
+    const body = await queryGraphql('BooksByGenre', booksByGenreQuery, { genre: 'ensayo' });
+
+    expect(body.errors).toBeUndefined();
+    expect(body.data.booksByGenre).toEqual({ genre: 'ensayo', total: 0, books: [] });
+  });
+
+  it('returns graphql errors for an unknown genre', async () => {
+    const body = await queryGraphql('BooksByGenre', booksByGenreQuery, { genre: 'no-existe' });
+
+    expect(body.errors).toEqual([
+      expect.objectContaining({ message: expect.stringMatching(/género/i) }),
+    ]);
+  });
+});

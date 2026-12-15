@@ -1,8 +1,9 @@
-import { http, HttpResponse } from 'msw';
+import { graphql, http, HttpResponse } from 'msw';
 import { books } from '../data/books';
 import { genres } from '../data/genres';
 import { loans } from '../data/loans';
 import { users } from '../data/users';
+import { loansForBook } from '../domain/bookLoans';
 import { booksByGenre } from '../domain/books';
 import { getCopyStatus } from '../domain/copies';
 import { getActiveLoans } from '../domain/loans';
@@ -10,6 +11,10 @@ import { isMockFailing } from './mockFailure';
 
 function failureResponse() {
   return HttpResponse.json({ message: 'Error simulado del servidor.' }, { status: 500 });
+}
+
+function graphqlError(message) {
+  return HttpResponse.json({ errors: [{ message }] });
 }
 
 function parseLimit(value) {
@@ -20,6 +25,12 @@ function parseLimit(value) {
   return parsed;
 }
 
+function genreExists(genreId) {
+  return genres.some(function matches(genre) {
+    return genre.id === genreId;
+  });
+}
+
 function bookSummary(book) {
   const copies = getCopyStatus(book, loans);
   return {
@@ -28,6 +39,15 @@ function bookSummary(book) {
     author: book.author,
     genre: book.genre,
     copies,
+  };
+}
+
+function catalogBook(book) {
+  const summary = bookSummary(book);
+  const loanGroups = loansForBook(book.isbn, loans, users);
+  return {
+    ...summary,
+    activeLoans: loanGroups.activeLoans,
   };
 }
 
@@ -81,5 +101,35 @@ export const handlers = [
         };
       })
     );
+  }),
+
+  graphql.query('BooksByGenre', function booksByGenreHandler(info) {
+    if (isMockFailing('booksByGenre')) {
+      return graphqlError('Error simulado del servidor.');
+    }
+
+    const genre = info.variables?.genre ?? null;
+    const limit = parseLimit(info.variables?.limit);
+
+    if (genre !== null && !genreExists(genre)) {
+      return graphqlError('No encontramos ese género.');
+    }
+
+    const matching = genre
+      ? books.filter(function matchesGenre(book) {
+          return book.genre === genre;
+        })
+      : books;
+    const selected = genre ? booksByGenre(books, genre, limit) : matching.slice(0, limit);
+
+    return HttpResponse.json({
+      data: {
+        booksByGenre: {
+          genre,
+          total: matching.length,
+          books: selected.map(catalogBook),
+        },
+      },
+    });
   }),
 ];
