@@ -48,4 +48,15 @@ describe('The Browse by genre journey', () => {
       });
   });
 
+  it('goes back to all genres and clears the genre from the address', () => {
+    cy.visit('/libros');
+
+    cy.findByLabelText('Género').select('Ciencia');
+    cy.findByText('Mostrando 3 de 3').should('be.visible');
+
+    cy.findByLabelText('Género').select('Todos los géneros');
+
+    cy.findAllByRole('heading', { level: 3 }).should('have.length.greaterThan', 3);
+    cy.location('search').should('eq', '');
+  });
 });
