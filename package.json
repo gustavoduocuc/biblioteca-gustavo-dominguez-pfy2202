@@ -28,9 +28,10 @@
     "test:coverage": "react-scripts test --watchAll=false --coverage",
     "cy:open": "cypress open",
     "cy:run": "cypress run",
-    "start:e2e": "cross-env PUBLIC_URL=/ BROWSER=none react-scripts start",
+    "start:e2e": "cross-env PUBLIC_URL=/ BROWSER=none react-scripts -r @cypress/instrument-cra start",
     "test:e2e": "start-server-and-test start:e2e http://localhost:3000 cy:run",
-    "lint": "eslint src cypress --max-warnings=0"
+    "lint": "eslint src cypress --max-warnings=0",
+    "coverage:e2e": "nyc report --check-coverage --lines 50"
   },
   "eslintConfig": {
     "extends": [
@@ -134,5 +135,18 @@
         "lines": 90
       }
     }
+  },
+  "nyc": {
+    "report-dir": "coverage-e2e",
+    "reporter": [
+      "text-summary",
+      "lcov"
+    ],
+    "exclude": [
+      "src/**/*.test.js",
+      "src/setupTests.js",
+      "src/testing/**",
+      "src/reportWebVitals.js"
+    ]
   }
 }
