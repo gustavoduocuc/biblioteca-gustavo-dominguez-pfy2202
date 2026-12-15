@@ -19,7 +19,7 @@ describe('The Book Detail Page', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('No se pudo cargar el libro.');
     server.resetHandlers();
-    await userEvent.click(screen.getByRole('button', { name: 'Reintentar' }));
+    userEvent.click(screen.getByRole('button', { name: 'Reintentar' }));
 
     await waitFor(function assertTitle() {
       expect(screen.getByRole('heading', { name: 'La casa de los espejos' })).toBeInTheDocument();

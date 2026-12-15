@@ -49,4 +49,16 @@ describe('The Navigation journey', () => {
     cy.visit('/usuarios/u1');
     cy.findByRole('heading', { level: 1, name: 'Camila Rojas' }).should('be.visible');
   });
+
+  it('marks the current section on detail pages', () => {
+    cy.visit('/libros/9788412345759');
+    cy.findByRole('navigation', { name: 'Secciones' })
+      .findByRole('link', { name: 'Libros' })
+      .should('have.attr', 'aria-current', 'page');
+
+    cy.visit('/usuarios/u1');
+    cy.findByRole('navigation', { name: 'Secciones' })
+      .findByRole('link', { name: 'Usuarios' })
+      .should('have.attr', 'aria-current', 'page');
+  });
 });

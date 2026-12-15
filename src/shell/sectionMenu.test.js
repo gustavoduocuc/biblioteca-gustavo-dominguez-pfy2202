@@ -50,8 +50,26 @@ describe('The Section Menu', () => {
     expect(marked[0]).toHaveTextContent('Libros');
   });
 
+  it('marks Libros on a book detail', async () => {
+    renderWithProviders({ path: '/libros/9788412345674' });
+
+    const marked = markedLinks(await readMenu());
+
+    expect(marked).toHaveLength(1);
+    expect(marked[0]).toHaveTextContent('Libros');
+  });
+
   it('marks Usuarios on its page', async () => {
     renderWithProviders({ path: '/usuarios' });
+
+    const marked = markedLinks(await readMenu());
+
+    expect(marked).toHaveLength(1);
+    expect(marked[0]).toHaveTextContent('Usuarios');
+  });
+
+  it('marks Usuarios on a user file', async () => {
+    renderWithProviders({ path: '/usuarios/u1' });
 
     const marked = markedLinks(await readMenu());
 

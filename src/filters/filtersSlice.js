@@ -15,13 +15,10 @@ const filtersSlice = createSlice({
     searchChanged(state, action) {
       state.search = action.payload;
     },
-    filtersReset() {
-      return initialState;
-    },
   },
 });
 
-export const { genreSelected, searchChanged, filtersReset } = filtersSlice.actions;
+export const { genreSelected, searchChanged } = filtersSlice.actions;
 export const filtersReducer = filtersSlice.reducer;
 
 export function selectGenre(state) {
