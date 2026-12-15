@@ -1,10 +1,18 @@
 import { createAppStore } from './store';
 
 describe('The App Store', () => {
-  it('starts with an empty state', () => {
+  it('starts with the registered domains', () => {
     const store = createAppStore();
 
-    expect(store.getState()).toEqual({});
+    expect(store.getState()).toEqual({
+      filters: { genre: null, search: '' },
+      catalog: {
+        genres: { status: 'idle', items: [], error: null },
+        books: { status: 'idle', items: [], total: 0, error: null, genre: null, requestId: null },
+
+      },
+      users: { status: 'idle', items: [], error: null },
+    });
   });
 
   it('creates an independent store on every call', () => {
@@ -15,8 +23,10 @@ describe('The App Store', () => {
   });
 
   it('keeps the state it starts with when one is given', () => {
-    const store = createAppStore({ books: { items: [] } });
+    const store = createAppStore({
+      filters: { genre: 'ficcion', search: '' },
+    });
 
-    expect(store.getState()).toEqual({ books: { items: [] } });
+    expect(store.getState().filters.genre).toBe('ficcion');
   });
 });

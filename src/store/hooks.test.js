@@ -18,7 +18,7 @@ describe('The Store Hooks', () => {
   it('reads the state of the store of the app', () => {
     renderWithProviders({ ui: <StoreProbe /> });
 
-    expect(screen.getByRole('button', { name: '0 slices' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '3 slices' })).toBeInTheDocument();
   });
 
   it('dispatches actions to the store of the app', () => {
@@ -26,7 +26,8 @@ describe('The Store Hooks', () => {
     const dispatched = jest.fn();
     store.subscribe(dispatched);
 
-    userEvent.click(screen.getByRole('button', { name: '0 slices' }));
+    userEvent.click(screen.getByRole('button', { name: '3 slices' }));
+
 
     expect(dispatched).toHaveBeenCalledTimes(1);
   });
