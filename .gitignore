@@ -30,3 +30,6 @@ cypress/downloads
 # Cobertura E2E
 /.nyc_output
 /coverage-e2e
+
+## VSCode settings
+.vscode/
