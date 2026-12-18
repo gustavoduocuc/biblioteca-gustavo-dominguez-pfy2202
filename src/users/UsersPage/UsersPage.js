@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { Card } from '../../ui/Card/Card';
 import { focusRingClass } from '../../ui/focusRing';
+import { UserIcon } from '../../ui/icons';
 import { PageTitle } from '../../ui/PageTitle/PageTitle';
 import { StatusMessage } from '../../ui/StatusMessage/StatusMessage';
 import { UserSearchField } from '../UserSearchField/UserSearchField';
@@ -61,7 +62,12 @@ export function UsersPage() {
               <li key={user.id}>
                 <Card>
                   <Link className={linkClass} to={`/usuarios/${user.id}`}>
-                    <span className="font-semibold">{user.name}</span>
+                    <span className="flex items-center gap-3">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
+                        <UserIcon className="h-4 w-4" />
+                      </span>
+                      <span className="font-semibold">{user.name}</span>
+                    </span>
                     <span className="text-sm text-muted">
                       {user.activeLoans} préstamo{user.activeLoans === 1 ? '' : 's'} activo
                       {user.activeLoans === 1 ? '' : 's'}
