@@ -1,0 +1,21 @@
+{
+  "files": {
+    "main.css": "/biblioteca-gustavo-dominguez-pfy2202/static/css/main.6e3d6807.css",
+    "main.js": "/biblioteca-gustavo-dominguez-pfy2202/static/js/main.bc1eef04.js",
+    "static/js/467.bfe03103.chunk.js": "/biblioteca-gustavo-dominguez-pfy2202/static/js/467.bfe03103.chunk.js",
+    "static/js/845.603f274c.chunk.js": "/biblioteca-gustavo-dominguez-pfy2202/static/js/845.603f274c.chunk.js",
+    "static/js/334.faa08a63.chunk.js": "/biblioteca-gustavo-dominguez-pfy2202/static/js/334.faa08a63.chunk.js",
+    "static/js/714.ab6e7c9e.chunk.js": "/biblioteca-gustavo-dominguez-pfy2202/static/js/714.ab6e7c9e.chunk.js",
+    "index.html": "/biblioteca-gustavo-dominguez-pfy2202/index.html",
+    "main.6e3d6807.css.map": "/biblioteca-gustavo-dominguez-pfy2202/static/css/main.6e3d6807.css.map",
+    "main.bc1eef04.js.map": "/biblioteca-gustavo-dominguez-pfy2202/static/js/main.bc1eef04.js.map",
+    "467.bfe03103.chunk.js.map": "/biblioteca-gustavo-dominguez-pfy2202/static/js/467.bfe03103.chunk.js.map",
+    "845.603f274c.chunk.js.map": "/biblioteca-gustavo-dominguez-pfy2202/static/js/845.603f274c.chunk.js.map",
+    "334.faa08a63.chunk.js.map": "/biblioteca-gustavo-dominguez-pfy2202/static/js/334.faa08a63.chunk.js.map",
+    "714.ab6e7c9e.chunk.js.map": "/biblioteca-gustavo-dominguez-pfy2202/static/js/714.ab6e7c9e.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.6e3d6807.css",
+    "static/js/main.bc1eef04.js"
+  ]
+}
