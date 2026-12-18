@@ -4,6 +4,7 @@ import { selectGenre } from '../../filters/filtersSlice';
 import { useGenreSearchParam } from '../../filters/useGenreSearchParam';
 import { useBooksByGenre } from '../../graphql/booksByGenre';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
+import { BooksStackIcon } from '../../ui/icons';
 import { PageTitle } from '../../ui/PageTitle/PageTitle';
 import { StatusMessage } from '../../ui/StatusMessage/StatusMessage';
 import { BookList } from '../BookList/BookList';
@@ -31,10 +32,17 @@ export function BooksPage() {
 
   return (
     <section className="flex flex-col gap-section">
-      <div className="flex max-w-reading flex-col gap-3">
-        <PageTitle>Libros</PageTitle>
-        <p className="text-base text-muted">Filtra el catálogo por género. Se muestran hasta 10 títulos.</p>
-        <GenreSelect />
+      <div className="flex items-start gap-6">
+        <div className="flex flex-1 flex-col gap-3">
+          <PageTitle>Libros</PageTitle>
+          <p className="max-w-reading text-base text-muted">
+            Filtra el catálogo por género. Se muestran hasta 10 títulos.
+          </p>
+          <div className="max-w-reading">
+            <GenreSelect />
+          </div>
+        </div>
+        <BooksStackIcon className="hidden h-28 w-28 shrink-0 text-accent opacity-20 md:block" />
       </div>
       {remote.isLoading && <StatusMessage kind="loading" message="Cargando libros…" />}
       {!remote.isLoading && remote.errorMessage && (
